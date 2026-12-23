@@ -1,0 +1,2035 @@
+{
+ "data": "synthetic payments, one computer",
+ "bank": "small",
+ "payments_per_second": 100,
+ "outage_seconds": 5.0,
+ "repeats": 3,
+ "timeout_ms": 250,
+ "circuit_open_s": 2.0,
+ "docker": "28.5.1",
+ "cases": [
+  {
+   "how": "kill",
+   "systems": "login",
+   "mask": 1,
+   "run": 0,
+   "detect_ms": {
+    "login": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1080,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 70,
+   "kill_command_to_first_right_answer_ms": 94,
+   "kill_command_took_ms": 578,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 198,
+    "refused": 22,
+    "approved_share": 0.9,
+    "p50_ms": 17.0,
+    "p99_ms": 41.5,
+    "max_ms": 54.0,
+    "refusal_reasons": {
+     "not enough money": 22
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 58,
+    "errors": 0,
+    "approved": 48,
+    "refused": 10,
+    "approved_share": 0.828,
+    "p50_ms": 18.5,
+    "p99_ms": 136.3,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "not enough money": 9,
+     "expected loss too high": 1
+    }
+   },
+   "during": {
+    "payments": 516,
+    "errors": 0,
+    "approved": 376,
+    "refused": 140,
+    "approved_share": 0.729,
+    "p50_ms": 14.0,
+    "p99_ms": 28.9,
+    "max_ms": 269.0,
+    "refusal_reasons": {
+     "not enough money": 140
+    },
+    "decisions_checked": 516,
+    "differ_from_formula": 0,
+    "priced_by_formula": 376,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.75,
+   "healthy_to_gateway_healed_s": 0.44,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 769,
+    "posted_payments": 769,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "fraud",
+   "mask": 2,
+   "run": 0,
+   "detect_ms": {
+    "fraud": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "fraud": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1080,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "fraud"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 532,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 190,
+    "refused": 30,
+    "approved_share": 0.864,
+    "p50_ms": 16.0,
+    "p99_ms": 28.8,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 30
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 54,
+    "errors": 0,
+    "approved": 47,
+    "refused": 7,
+    "approved_share": 0.87,
+    "p50_ms": 17.5,
+    "p99_ms": 141.3,
+    "max_ms": 268.0,
+    "refusal_reasons": {
+     "not enough money": 7
+    }
+   },
+   "during": {
+    "payments": 514,
+    "errors": 0,
+    "approved": 388,
+    "refused": 126,
+    "approved_share": 0.755,
+    "p50_ms": 12.0,
+    "p99_ms": 29.7,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "not enough money": 126
+    },
+    "decisions_checked": 514,
+    "differ_from_formula": 0,
+    "priced_by_formula": 388,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.92,
+   "healthy_to_gateway_healed_s": 0.31,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 801,
+    "posted_payments": 801,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+fraud",
+   "mask": 3,
+   "run": 0,
+   "detect_ms": {
+    "login": 2,
+    "fraud": 1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "fraud": 1
+   },
+   "payments_over_200ms": 7,
+   "last_long_wait_after_command_ms": 1070,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "fraud"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 656,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 190,
+    "refused": 30,
+    "approved_share": 0.864,
+    "p50_ms": 17.0,
+    "p99_ms": 28.8,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 30
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 66,
+    "errors": 0,
+    "approved": 47,
+    "refused": 19,
+    "approved_share": 0.712,
+    "p50_ms": 13.5,
+    "p99_ms": 120.3,
+    "max_ms": 273.0,
+    "refusal_reasons": {
+     "not enough money": 15,
+     "expected loss too high": 4
+    }
+   },
+   "during": {
+    "payments": 530,
+    "errors": 0,
+    "approved": 347,
+    "refused": 183,
+    "approved_share": 0.655,
+    "p50_ms": 12.0,
+    "p99_ms": 190.6,
+    "max_ms": 285.0,
+    "refusal_reasons": {
+     "not enough money": 154,
+     "expected loss too high": 29
+    },
+    "decisions_checked": 530,
+    "differ_from_formula": 0,
+    "priced_by_formula": 376,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 1.03,
+   "healthy_to_gateway_healed_s": 1.91,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 836,
+    "posted_payments": 836,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "ledger",
+   "mask": 4,
+   "run": 0,
+   "detect_ms": {
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "ledger": 1
+   },
+   "payments_over_200ms": 3,
+   "last_long_wait_after_command_ms": 580,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 80,
+   "kill_command_to_first_right_answer_ms": 94,
+   "kill_command_took_ms": 500,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 195,
+    "refused": 25,
+    "approved_share": 0.886,
+    "p50_ms": 16.0,
+    "p99_ms": 30.0,
+    "max_ms": 33.0,
+    "refusal_reasons": {
+     "not enough money": 25
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 50,
+    "errors": 0,
+    "approved": 41,
+    "refused": 9,
+    "approved_share": 0.82,
+    "p50_ms": 8.0,
+    "p99_ms": 25.5,
+    "max_ms": 28.0,
+    "refusal_reasons": {
+     "expected loss too high": 9
+    }
+   },
+   "during": {
+    "payments": 516,
+    "errors": 0,
+    "approved": 388,
+    "refused": 128,
+    "approved_share": 0.752,
+    "p50_ms": 5.0,
+    "p99_ms": 20.0,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "expected loss too high": 128
+    },
+    "decisions_checked": 516,
+    "differ_from_formula": 0,
+    "priced_by_formula": 516,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.74,
+   "healthy_to_gateway_healed_s": 0.0,
+   "gateway_down_after": [],
+   "posted_late": 462,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 765,
+    "posted_payments": 765,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 1
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+ledger",
+   "mask": 5,
+   "run": 0,
+   "detect_ms": {
+    "login": -1,
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 7,
+   "last_long_wait_after_command_ms": 1070,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 765,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 187,
+    "refused": 33,
+    "approved_share": 0.85,
+    "p50_ms": 15.0,
+    "p99_ms": 29.0,
+    "max_ms": 30.0,
+    "refusal_reasons": {
+     "not enough money": 33
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 77,
+    "errors": 0,
+    "approved": 66,
+    "refused": 11,
+    "approved_share": 0.857,
+    "p50_ms": 5.0,
+    "p99_ms": 250.4,
+    "max_ms": 258.0,
+    "refusal_reasons": {
+     "not enough money": 2,
+     "expected loss too high": 9
+    }
+   },
+   "during": {
+    "payments": 530,
+    "errors": 0,
+    "approved": 370,
+    "refused": 160,
+    "approved_share": 0.698,
+    "p50_ms": 4.0,
+    "p99_ms": 17.0,
+    "max_ms": 258.0,
+    "refusal_reasons": {
+     "expected loss too high": 160
+    },
+    "decisions_checked": 530,
+    "differ_from_formula": 0,
+    "priced_by_formula": 530,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.91,
+   "healthy_to_gateway_healed_s": 1.69,
+   "gateway_down_after": [],
+   "posted_late": 561,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 827,
+    "posted_payments": 827,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 3
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "fraud+ledger",
+   "mask": 6,
+   "run": 0,
+   "detect_ms": {
+    "fraud": -1,
+    "ledger": -2
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "fraud": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 7,
+   "last_long_wait_after_command_ms": 1080,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "fraud",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 50,
+   "kill_command_to_first_right_answer_ms": 63,
+   "kill_command_took_ms": 672,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 200,
+    "refused": 20,
+    "approved_share": 0.909,
+    "p50_ms": 15.0,
+    "p99_ms": 29.0,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 20
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 68,
+    "errors": 0,
+    "approved": 52,
+    "refused": 16,
+    "approved_share": 0.765,
+    "p50_ms": 4.5,
+    "p99_ms": 117.6,
+    "max_ms": 269.0,
+    "refusal_reasons": {
+     "not enough money": 1,
+     "expected loss too high": 15
+    }
+   },
+   "during": {
+    "payments": 529,
+    "errors": 0,
+    "approved": 397,
+    "refused": 132,
+    "approved_share": 0.75,
+    "p50_ms": 4.0,
+    "p99_ms": 189.1,
+    "max_ms": 254.0,
+    "refusal_reasons": {
+     "expected loss too high": 132
+    },
+    "decisions_checked": 529,
+    "differ_from_formula": 0,
+    "priced_by_formula": 529,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 1.02,
+   "healthy_to_gateway_healed_s": 1.91,
+   "gateway_down_after": [],
+   "posted_late": 625,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 921,
+    "posted_payments": 921,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 4
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+fraud+ledger",
+   "mask": 7,
+   "run": 0,
+   "detect_ms": {
+    "login": -28,
+    "fraud": -1,
+    "ledger": -2
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "fraud": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 9,
+   "last_long_wait_after_command_ms": 1080,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "fraud",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 70,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 813,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 194,
+    "refused": 26,
+    "approved_share": 0.882,
+    "p50_ms": 17.0,
+    "p99_ms": 29.8,
+    "max_ms": 33.0,
+    "refusal_reasons": {
+     "not enough money": 26
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 82,
+    "errors": 0,
+    "approved": 67,
+    "refused": 15,
+    "approved_share": 0.817,
+    "p50_ms": 3.0,
+    "p99_ms": 77.0,
+    "max_ms": 243.0,
+    "refusal_reasons": {
+     "expected loss too high": 15
+    }
+   },
+   "during": {
+    "payments": 545,
+    "errors": 0,
+    "approved": 379,
+    "refused": 166,
+    "approved_share": 0.695,
+    "p50_ms": 3.0,
+    "p99_ms": 254.0,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "expected loss too high": 166
+    },
+    "decisions_checked": 545,
+    "differ_from_formula": 0,
+    "priced_by_formula": 545,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 1.27,
+   "healthy_to_gateway_healed_s": 1.38,
+   "gateway_down_after": [],
+   "posted_late": 529,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 854,
+    "posted_payments": 854,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 4
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login",
+   "mask": 1,
+   "run": 1,
+   "detect_ms": {
+    "login": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1060,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 50,
+   "kill_command_to_first_right_answer_ms": 62,
+   "kill_command_took_ms": 531,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 186,
+    "refused": 34,
+    "approved_share": 0.845,
+    "p50_ms": 15.0,
+    "p99_ms": 29.0,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 34
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 54,
+    "errors": 0,
+    "approved": 45,
+    "refused": 9,
+    "approved_share": 0.833,
+    "p50_ms": 15.5,
+    "p99_ms": 140.3,
+    "max_ms": 268.0,
+    "refusal_reasons": {
+     "not enough money": 9
+    }
+   },
+   "during": {
+    "payments": 515,
+    "errors": 0,
+    "approved": 353,
+    "refused": 162,
+    "approved_share": 0.685,
+    "p50_ms": 13.0,
+    "p99_ms": 66.4,
+    "max_ms": 268.0,
+    "refusal_reasons": {
+     "not enough money": 159,
+     "expected loss too high": 3
+    },
+    "decisions_checked": 515,
+    "differ_from_formula": 0,
+    "priced_by_formula": 356,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 0.66,
+   "healthy_to_gateway_healed_s": 0.53,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 729,
+    "posted_payments": 729,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "fraud",
+   "mask": 2,
+   "run": 1,
+   "detect_ms": {
+    "fraud": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "fraud": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1090,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "fraud"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 563,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 188,
+    "refused": 32,
+    "approved_share": 0.855,
+    "p50_ms": 15.5,
+    "p99_ms": 28.0,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 32
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 57,
+    "errors": 0,
+    "approved": 43,
+    "refused": 14,
+    "approved_share": 0.754,
+    "p50_ms": 15.0,
+    "p99_ms": 133.0,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "not enough money": 14
+    }
+   },
+   "during": {
+    "payments": 514,
+    "errors": 0,
+    "approved": 364,
+    "refused": 150,
+    "approved_share": 0.708,
+    "p50_ms": 14.0,
+    "p99_ms": 39.5,
+    "max_ms": 270.0,
+    "refusal_reasons": {
+     "not enough money": 150
+    },
+    "decisions_checked": 514,
+    "differ_from_formula": 0,
+    "priced_by_formula": 364,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.75,
+   "healthy_to_gateway_healed_s": 0.47,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 759,
+    "posted_payments": 759,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+fraud",
+   "mask": 3,
+   "run": 1,
+   "detect_ms": {
+    "login": -1,
+    "fraud": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "fraud": 1
+   },
+   "payments_over_200ms": 7,
+   "last_long_wait_after_command_ms": 1060,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "fraud"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 40,
+   "kill_command_to_first_right_answer_ms": 62,
+   "kill_command_took_ms": 625,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 196,
+    "refused": 24,
+    "approved_share": 0.891,
+    "p50_ms": 15.5,
+    "p99_ms": 28.0,
+    "max_ms": 29.0,
+    "refusal_reasons": {
+     "not enough money": 24
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 63,
+    "errors": 0,
+    "approved": 48,
+    "refused": 15,
+    "approved_share": 0.762,
+    "p50_ms": 15.0,
+    "p99_ms": 116.2,
+    "max_ms": 252.0,
+    "refusal_reasons": {
+     "not enough money": 12,
+     "expected loss too high": 3
+    }
+   },
+   "during": {
+    "payments": 531,
+    "errors": 0,
+    "approved": 366,
+    "refused": 165,
+    "approved_share": 0.689,
+    "p50_ms": 12.0,
+    "p99_ms": 187.5,
+    "max_ms": 268.0,
+    "refusal_reasons": {
+     "expected loss too high": 21,
+     "not enough money": 144
+    },
+    "decisions_checked": 531,
+    "differ_from_formula": 0,
+    "priced_by_formula": 387,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 1.06,
+   "healthy_to_gateway_healed_s": 1.64,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 849,
+    "posted_payments": 849,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "ledger",
+   "mask": 4,
+   "run": 1,
+   "detect_ms": {
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "ledger": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1080,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 516,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 191,
+    "refused": 29,
+    "approved_share": 0.868,
+    "p50_ms": 15.0,
+    "p99_ms": 30.6,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 29
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 52,
+    "errors": 0,
+    "approved": 47,
+    "refused": 5,
+    "approved_share": 0.904,
+    "p50_ms": 5.0,
+    "p99_ms": 132.7,
+    "max_ms": 248.0,
+    "refusal_reasons": {
+     "expected loss too high": 5
+    }
+   },
+   "during": {
+    "payments": 516,
+    "errors": 0,
+    "approved": 379,
+    "refused": 137,
+    "approved_share": 0.734,
+    "p50_ms": 6.0,
+    "p99_ms": 23.4,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "expected loss too high": 137
+    },
+    "decisions_checked": 516,
+    "differ_from_formula": 0,
+    "priced_by_formula": 516,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.75,
+   "healthy_to_gateway_healed_s": 0.47,
+   "gateway_down_after": [],
+   "posted_late": 488,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 774,
+    "posted_payments": 774,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 5
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+ledger",
+   "mask": 5,
+   "run": 1,
+   "detect_ms": {
+    "login": 1,
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 6,
+   "last_long_wait_after_command_ms": 830,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 62,
+   "kill_command_took_ms": 719,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 188,
+    "refused": 32,
+    "approved_share": 0.855,
+    "p50_ms": 16.0,
+    "p99_ms": 43.0,
+    "max_ms": 54.0,
+    "refusal_reasons": {
+     "not enough money": 32
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 72,
+    "errors": 0,
+    "approved": 62,
+    "refused": 10,
+    "approved_share": 0.861,
+    "p50_ms": 4.0,
+    "p99_ms": 95.8,
+    "max_ms": 252.0,
+    "refusal_reasons": {
+     "not enough money": 2,
+     "expected loss too high": 8
+    }
+   },
+   "during": {
+    "payments": 530,
+    "errors": 0,
+    "approved": 363,
+    "refused": 167,
+    "approved_share": 0.685,
+    "p50_ms": 4.0,
+    "p99_ms": 17.0,
+    "max_ms": 258.0,
+    "refusal_reasons": {
+     "expected loss too high": 167
+    },
+    "decisions_checked": 530,
+    "differ_from_formula": 0,
+    "priced_by_formula": 530,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 0.92,
+   "healthy_to_gateway_healed_s": 1.69,
+   "gateway_down_after": [],
+   "posted_late": 572,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 850,
+    "posted_payments": 850,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 2
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "fraud+ledger",
+   "mask": 6,
+   "run": 1,
+   "detect_ms": {
+    "fraud": -2,
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "fraud": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 7,
+   "last_long_wait_after_command_ms": 1090,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "fraud",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 50,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 719,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 190,
+    "refused": 30,
+    "approved_share": 0.864,
+    "p50_ms": 16.0,
+    "p99_ms": 29.0,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 30
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 72,
+    "errors": 0,
+    "approved": 60,
+    "refused": 12,
+    "approved_share": 0.833,
+    "p50_ms": 5.5,
+    "p99_ms": 96.4,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "expected loss too high": 12
+    }
+   },
+   "during": {
+    "payments": 530,
+    "errors": 0,
+    "approved": 388,
+    "refused": 142,
+    "approved_share": 0.732,
+    "p50_ms": 4.0,
+    "p99_ms": 185.9,
+    "max_ms": 265.0,
+    "refusal_reasons": {
+     "expected loss too high": 142
+    },
+    "decisions_checked": 530,
+    "differ_from_formula": 0,
+    "priced_by_formula": 530,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 1.03,
+   "healthy_to_gateway_healed_s": 1.89,
+   "gateway_down_after": [],
+   "posted_late": 630,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 903,
+    "posted_payments": 903,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 2
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+fraud+ledger",
+   "mask": 7,
+   "run": 1,
+   "detect_ms": {
+    "login": -1,
+    "fraud": -1,
+    "ledger": -2
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "fraud": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 9,
+   "last_long_wait_after_command_ms": 1080,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "fraud",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 70,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 906,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 188,
+    "refused": 32,
+    "approved_share": 0.855,
+    "p50_ms": 16.0,
+    "p99_ms": 30.6,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 32
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 91,
+    "errors": 0,
+    "approved": 67,
+    "refused": 24,
+    "approved_share": 0.736,
+    "p50_ms": 4.0,
+    "p99_ms": 264.0,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "not enough money": 1,
+     "expected loss too high": 23
+    }
+   },
+   "during": {
+    "payments": 545,
+    "errors": 0,
+    "approved": 365,
+    "refused": 180,
+    "approved_share": 0.67,
+    "p50_ms": 3.0,
+    "p99_ms": 249.6,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "expected loss too high": 180
+    },
+    "decisions_checked": 545,
+    "differ_from_formula": 0,
+    "priced_by_formula": 545,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 1.3,
+   "healthy_to_gateway_healed_s": 1.24,
+   "gateway_down_after": [],
+   "posted_late": 511,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 830,
+    "posted_payments": 830,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 2
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login",
+   "mask": 1,
+   "run": 2,
+   "detect_ms": {
+    "login": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1080,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 50,
+   "kill_command_to_first_right_answer_ms": 79,
+   "kill_command_took_ms": 516,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 189,
+    "refused": 31,
+    "approved_share": 0.859,
+    "p50_ms": 15.0,
+    "p99_ms": 29.0,
+    "max_ms": 32.0,
+    "refusal_reasons": {
+     "not enough money": 31
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 52,
+    "errors": 0,
+    "approved": 45,
+    "refused": 7,
+    "approved_share": 0.865,
+    "p50_ms": 17.0,
+    "p99_ms": 147.3,
+    "max_ms": 259.0,
+    "refusal_reasons": {
+     "not enough money": 7
+    }
+   },
+   "during": {
+    "payments": 516,
+    "errors": 0,
+    "approved": 386,
+    "refused": 130,
+    "approved_share": 0.748,
+    "p50_ms": 14.0,
+    "p99_ms": 35.8,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "not enough money": 130
+    },
+    "decisions_checked": 516,
+    "differ_from_formula": 0,
+    "priced_by_formula": 386,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 0.77,
+   "healthy_to_gateway_healed_s": 0.42,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 783,
+    "posted_payments": 783,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "fraud",
+   "mask": 2,
+   "run": 2,
+   "detect_ms": {
+    "fraud": -2
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "fraud": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1070,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "fraud"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 531,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 185,
+    "refused": 35,
+    "approved_share": 0.841,
+    "p50_ms": 15.0,
+    "p99_ms": 29.8,
+    "max_ms": 32.0,
+    "refusal_reasons": {
+     "not enough money": 35
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 54,
+    "errors": 0,
+    "approved": 43,
+    "refused": 11,
+    "approved_share": 0.796,
+    "p50_ms": 15.0,
+    "p99_ms": 141.9,
+    "max_ms": 268.0,
+    "refusal_reasons": {
+     "not enough money": 11
+    }
+   },
+   "during": {
+    "payments": 514,
+    "errors": 0,
+    "approved": 380,
+    "refused": 134,
+    "approved_share": 0.739,
+    "p50_ms": 13.0,
+    "p99_ms": 28.9,
+    "max_ms": 263.0,
+    "refusal_reasons": {
+     "not enough money": 134
+    },
+    "decisions_checked": 514,
+    "differ_from_formula": 0,
+    "priced_by_formula": 380,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.72,
+   "healthy_to_gateway_healed_s": 0.47,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 770,
+    "posted_payments": 770,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+fraud",
+   "mask": 3,
+   "run": 2,
+   "detect_ms": {
+    "login": 5,
+    "fraud": 4
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "fraud": 1
+   },
+   "payments_over_200ms": 7,
+   "last_long_wait_after_command_ms": 1100,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "fraud"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 671,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 190,
+    "refused": 30,
+    "approved_share": 0.864,
+    "p50_ms": 16.0,
+    "p99_ms": 29.8,
+    "max_ms": 30.0,
+    "refusal_reasons": {
+     "not enough money": 30
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 68,
+    "errors": 0,
+    "approved": 48,
+    "refused": 20,
+    "approved_share": 0.706,
+    "p50_ms": 13.5,
+    "p99_ms": 100.9,
+    "max_ms": 253.0,
+    "refusal_reasons": {
+     "not enough money": 13,
+     "expected loss too high": 7
+    }
+   },
+   "during": {
+    "payments": 529,
+    "errors": 0,
+    "approved": 379,
+    "refused": 150,
+    "approved_share": 0.716,
+    "p50_ms": 11.0,
+    "p99_ms": 183.4,
+    "max_ms": 275.0,
+    "refusal_reasons": {
+     "expected loss too high": 22,
+     "not enough money": 128
+    },
+    "decisions_checked": 529,
+    "differ_from_formula": 0,
+    "priced_by_formula": 401,
+    "would_change_under_old_fraud_model": 2
+   },
+   "restart_to_healthy_s": 1.12,
+   "healthy_to_gateway_healed_s": 1.58,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 863,
+    "posted_payments": 863,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "ledger",
+   "mask": 4,
+   "run": 2,
+   "detect_ms": {
+    "ledger": 0
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "ledger": 1
+   },
+   "payments_over_200ms": 4,
+   "last_long_wait_after_command_ms": 1100,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 500,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 191,
+    "refused": 29,
+    "approved_share": 0.868,
+    "p50_ms": 17.0,
+    "p99_ms": 43.2,
+    "max_ms": 60.0,
+    "refusal_reasons": {
+     "not enough money": 29
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 50,
+    "errors": 0,
+    "approved": 42,
+    "refused": 8,
+    "approved_share": 0.84,
+    "p50_ms": 5.5,
+    "p99_ms": 147.9,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "not enough money": 2,
+     "expected loss too high": 6
+    }
+   },
+   "during": {
+    "payments": 516,
+    "errors": 0,
+    "approved": 385,
+    "refused": 131,
+    "approved_share": 0.746,
+    "p50_ms": 4.0,
+    "p99_ms": 19.0,
+    "max_ms": 254.0,
+    "refusal_reasons": {
+     "expected loss too high": 131
+    },
+    "decisions_checked": 516,
+    "differ_from_formula": 0,
+    "priced_by_formula": 516,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.67,
+   "healthy_to_gateway_healed_s": 0.58,
+   "gateway_down_after": [],
+   "posted_late": 501,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 778,
+    "posted_payments": 778,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+ledger",
+   "mask": 5,
+   "run": 2,
+   "detect_ms": {
+    "login": -1,
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 6,
+   "last_long_wait_after_command_ms": 1070,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 63,
+   "kill_command_took_ms": 672,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 192,
+    "refused": 28,
+    "approved_share": 0.873,
+    "p50_ms": 16.0,
+    "p99_ms": 30.8,
+    "max_ms": 38.0,
+    "refusal_reasons": {
+     "not enough money": 28
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 68,
+    "errors": 0,
+    "approved": 59,
+    "refused": 9,
+    "approved_share": 0.868,
+    "p50_ms": 6.0,
+    "p99_ms": 27.3,
+    "max_ms": 28.0,
+    "refusal_reasons": {
+     "expected loss too high": 9
+    }
+   },
+   "during": {
+    "payments": 531,
+    "errors": 0,
+    "approved": 382,
+    "refused": 149,
+    "approved_share": 0.719,
+    "p50_ms": 5.0,
+    "p99_ms": 179.3,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "expected loss too high": 149
+    },
+    "decisions_checked": 531,
+    "differ_from_formula": 0,
+    "priced_by_formula": 531,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 1.02,
+   "healthy_to_gateway_healed_s": 0.84,
+   "gateway_down_after": [],
+   "posted_late": 540,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 811,
+    "posted_payments": 811,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 2
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "fraud+ledger",
+   "mask": 6,
+   "run": 2,
+   "detect_ms": {
+    "fraud": 2,
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "fraud": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 6,
+   "last_long_wait_after_command_ms": 820,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "fraud",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 60,
+   "kill_command_to_first_right_answer_ms": 63,
+   "kill_command_took_ms": 688,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 188,
+    "refused": 32,
+    "approved_share": 0.855,
+    "p50_ms": 15.0,
+    "p99_ms": 29.0,
+    "max_ms": 33.0,
+    "refusal_reasons": {
+     "not enough money": 32
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 69,
+    "errors": 0,
+    "approved": 57,
+    "refused": 12,
+    "approved_share": 0.826,
+    "p50_ms": 5.0,
+    "p99_ms": 103.8,
+    "max_ms": 269.0,
+    "refusal_reasons": {
+     "not enough money": 1,
+     "expected loss too high": 11
+    }
+   },
+   "during": {
+    "payments": 530,
+    "errors": 0,
+    "approved": 373,
+    "refused": 157,
+    "approved_share": 0.704,
+    "p50_ms": 4.0,
+    "p99_ms": 19.0,
+    "max_ms": 259.0,
+    "refusal_reasons": {
+     "expected loss too high": 157
+    },
+    "decisions_checked": 530,
+    "differ_from_formula": 0,
+    "priced_by_formula": 530,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.97,
+   "healthy_to_gateway_healed_s": 1.69,
+   "gateway_down_after": [],
+   "posted_late": 578,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 846,
+    "posted_payments": 846,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 1
+   }
+  },
+  {
+   "how": "kill",
+   "systems": "login+fraud+ledger",
+   "mask": 7,
+   "run": 2,
+   "detect_ms": {
+    "login": -2,
+    "fraud": -2,
+    "ledger": -1
+   },
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1,
+    "fraud": 1,
+    "ledger": 1
+   },
+   "payments_over_200ms": 10,
+   "last_long_wait_after_command_ms": 1070,
+   "wrong_mask_payments": [],
+   "gateway_view_during_outage": [
+    "login",
+    "fraud",
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 0,
+   "kill_command_to_first_right_payment_ms": 80,
+   "kill_command_to_first_right_answer_ms": 78,
+   "kill_command_took_ms": 906,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 190,
+    "refused": 30,
+    "approved_share": 0.864,
+    "p50_ms": 16.0,
+    "p99_ms": 28.0,
+    "max_ms": 31.0,
+    "refusal_reasons": {
+     "not enough money": 30
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 91,
+    "errors": 0,
+    "approved": 72,
+    "refused": 19,
+    "approved_share": 0.791,
+    "p50_ms": 5.0,
+    "p99_ms": 243.2,
+    "max_ms": 254.0,
+    "refusal_reasons": {
+     "expected loss too high": 19
+    }
+   },
+   "during": {
+    "payments": 545,
+    "errors": 0,
+    "approved": 361,
+    "refused": 184,
+    "approved_share": 0.662,
+    "p50_ms": 2.0,
+    "p99_ms": 245.4,
+    "max_ms": 264.0,
+    "refusal_reasons": {
+     "expected loss too high": 184
+    },
+    "decisions_checked": 545,
+    "differ_from_formula": 0,
+    "priced_by_formula": 545,
+    "would_change_under_old_fraud_model": 1
+   },
+   "restart_to_healthy_s": 1.2,
+   "healthy_to_gateway_healed_s": 1.31,
+   "gateway_down_after": [],
+   "posted_late": 564,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 846,
+    "posted_payments": 846,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 2
+   }
+  },
+  {
+   "how": "pause",
+   "systems": "login",
+   "mask": 1,
+   "run": 0,
+   "detect_ms": {},
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "login": 1
+   },
+   "payments_over_200ms": 58,
+   "last_long_wait_after_command_ms": 860,
+   "wrong_mask_payments": [
+    {
+     "down": 0,
+     "sent_ms_before_restart": 42,
+     "ms": 182
+    }
+   ],
+   "gateway_view_during_outage": [
+    "login"
+   ],
+   "wrong_mask_after_kill": 1,
+   "kill_command_to_first_right_payment_ms": 50,
+   "kill_command_to_first_right_answer_ms": 297,
+   "kill_command_took_ms": 156,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 198,
+    "refused": 22,
+    "approved_share": 0.9,
+    "p50_ms": 17.0,
+    "p99_ms": 28.0,
+    "max_ms": 29.0,
+    "refusal_reasons": {
+     "not enough money": 22
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 16,
+    "errors": 0,
+    "approved": 11,
+    "refused": 5,
+    "approved_share": 0.688,
+    "p50_ms": 265.5,
+    "p99_ms": 324.9,
+    "max_ms": 327.0,
+    "refusal_reasons": {
+     "not enough money": 5
+    }
+   },
+   "during": {
+    "payments": 502,
+    "errors": 0,
+    "approved": 375,
+    "refused": 127,
+    "approved_share": 0.747,
+    "p50_ms": 17.0,
+    "p99_ms": 331.0,
+    "max_ms": 392.0,
+    "refusal_reasons": {
+     "not enough money": 126,
+     "expected loss too high": 1
+    },
+    "decisions_checked": 502,
+    "differ_from_formula": 0,
+    "priced_by_formula": 375,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.17,
+   "healthy_to_gateway_healed_s": 0.0,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 678,
+    "posted_payments": 678,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": -0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "pause",
+   "systems": "fraud",
+   "mask": 2,
+   "run": 0,
+   "detect_ms": {},
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "fraud": 1
+   },
+   "payments_over_200ms": 60,
+   "last_long_wait_after_command_ms": 855,
+   "wrong_mask_payments": [
+    {
+     "down": 0,
+     "sent_ms_before_restart": 37,
+     "ms": 162
+    }
+   ],
+   "gateway_view_during_outage": [
+    "fraud"
+   ],
+   "wrong_mask_after_kill": 1,
+   "kill_command_to_first_right_payment_ms": 45,
+   "kill_command_to_first_right_answer_ms": 328,
+   "kill_command_took_ms": 172,
+   "before": {
+    "payments": 222,
+    "errors": 0,
+    "approved": 192,
+    "refused": 30,
+    "approved_share": 0.865,
+    "p50_ms": 17.0,
+    "p99_ms": 30.8,
+    "max_ms": 39.0,
+    "refusal_reasons": {
+     "not enough money": 30
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 17,
+    "errors": 0,
+    "approved": 15,
+    "refused": 2,
+    "approved_share": 0.882,
+    "p50_ms": 279.0,
+    "p99_ms": 295.2,
+    "max_ms": 296.0,
+    "refusal_reasons": {
+     "not enough money": 2
+    }
+   },
+   "during": {
+    "payments": 500,
+    "errors": 0,
+    "approved": 383,
+    "refused": 117,
+    "approved_share": 0.766,
+    "p50_ms": 16.0,
+    "p99_ms": 316.0,
+    "max_ms": 326.0,
+    "refusal_reasons": {
+     "not enough money": 117
+    },
+    "decisions_checked": 500,
+    "differ_from_formula": 0,
+    "priced_by_formula": 383,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.17,
+   "healthy_to_gateway_healed_s": 0.0,
+   "gateway_down_after": [],
+   "posted_late": 0,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 696,
+    "posted_payments": 696,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 0
+   }
+  },
+  {
+   "how": "pause",
+   "systems": "ledger",
+   "mask": 4,
+   "run": 0,
+   "detect_ms": {},
+   "healthy_services_marked_down": {},
+   "times_opened": {
+    "ledger": 1
+   },
+   "payments_over_200ms": 59,
+   "last_long_wait_after_command_ms": 840,
+   "wrong_mask_payments": [
+    {
+     "down": 0,
+     "sent_ms_before_restart": 62,
+     "ms": 187
+    }
+   ],
+   "gateway_view_during_outage": [
+    "ledger"
+   ],
+   "wrong_mask_after_kill": 1,
+   "kill_command_to_first_right_payment_ms": 50,
+   "kill_command_to_first_right_answer_ms": 297,
+   "kill_command_took_ms": 172,
+   "before": {
+    "payments": 220,
+    "errors": 0,
+    "approved": 195,
+    "refused": 25,
+    "approved_share": 0.886,
+    "p50_ms": 16.0,
+    "p99_ms": 29.8,
+    "max_ms": 30.0,
+    "refusal_reasons": {
+     "not enough money": 25
+    }
+   },
+   "wrongly_marked_before": 0,
+   "while_killing": {
+    "payments": 18,
+    "errors": 0,
+    "approved": 17,
+    "refused": 1,
+    "approved_share": 0.944,
+    "p50_ms": 252.5,
+    "p99_ms": 275.0,
+    "max_ms": 276.0,
+    "refusal_reasons": {
+     "expected loss too high": 1
+    }
+   },
+   "during": {
+    "payments": 500,
+    "errors": 0,
+    "approved": 379,
+    "refused": 121,
+    "approved_share": 0.758,
+    "p50_ms": 7.5,
+    "p99_ms": 276.1,
+    "max_ms": 296.0,
+    "refusal_reasons": {
+     "expected loss too high": 121
+    },
+    "decisions_checked": 500,
+    "differ_from_formula": 0,
+    "priced_by_formula": 499,
+    "would_change_under_old_fraud_model": 0
+   },
+   "restart_to_healthy_s": 0.17,
+   "healthy_to_gateway_healed_s": 0.0,
+   "gateway_down_after": [],
+   "posted_late": 399,
+   "still_queued": 0,
+   "books": {
+    "approved_payments": 686,
+    "posted_payments": 686,
+    "approved_not_posted": 0,
+    "posted_not_approved": 0,
+    "money_gap": 0.0,
+    "accounts_overdrawn": 1
+   }
+  }
+ ],
+ "quiet_faults": {
+  "timeout": {
+   "payments": 60,
+   "marked_fraud_down": 60,
+   "first_marked_at_payment": 1,
+   "slowest_ms": 266.0,
+   "p50_ms": 15.0
+  },
+  "bad_receipt": {
+   "payments": 60,
+   "marked_fraud_down": 60,
+   "first_marked_at_payment": 1,
+   "slowest_ms": 16.0,
+   "p50_ms": 15.0
+  },
+  "stuck_low": {
+   "payments": 60,
+   "marked_fraud_down": 56,
+   "first_marked_at_payment": 5,
+   "slowest_ms": 16.0,
+   "p50_ms": 15.0
+  },
+  "stuck_zero": {
+   "payments": 60,
+   "marked_fraud_down": 54,
+   "first_marked_at_payment": 7,
+   "slowest_ms": 16.0,
+   "p50_ms": 0.0
+  }
+ },
+ "seconds": 319.0
+}

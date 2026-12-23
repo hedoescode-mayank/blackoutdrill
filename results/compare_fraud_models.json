@@ -1,0 +1,90 @@
+{
+ "large: fraud share, leaving any": {
+  "switch_hours": [],
+  "lowest_saving_up_to_5_days": {
+   "login": 24014,
+   "fraud": 25366,
+   "ledger": 4801
+  }
+ },
+ "large: fraud share, leaving funded": {
+  "switch_hours": [],
+  "lowest_saving_up_to_5_days": {
+   "login": 24004,
+   "fraud": 25357,
+   "ledger": -16897614
+  }
+ },
+ "large: fraud on_top, leaving any": {
+  "switch_hours": [],
+  "lowest_saving_up_to_5_days": {
+   "login": 24568,
+   "fraud": 25870,
+   "ledger": 4820
+  }
+ },
+ "large: fraud on_top, leaving funded": {
+  "switch_hours": [],
+  "lowest_saving_up_to_5_days": {
+   "login": 24559,
+   "fraud": 25860,
+   "ledger": -22138465
+  }
+ },
+ "small: fraud share, leaving any": {
+  "switch_hours": [
+   [
+    18.6,
+    "login",
+    "fraud"
+   ]
+  ],
+  "lowest_saving_up_to_5_days": {
+   "login": 48,
+   "fraud": 37,
+   "ledger": 15
+  }
+ },
+ "small: fraud share, leaving funded": {
+  "switch_hours": [
+   [
+    17.3,
+    "login",
+    "fraud"
+   ]
+  ],
+  "lowest_saving_up_to_5_days": {
+   "login": 48,
+   "fraud": 37,
+   "ledger": -10565
+  }
+ },
+ "small: fraud on_top, leaving any": {
+  "switch_hours": [
+   [
+    35.8,
+    "login",
+    "fraud"
+   ]
+  ],
+  "lowest_saving_up_to_5_days": {
+   "login": 49,
+   "fraud": 38,
+   "ledger": 15
+  }
+ },
+ "small: fraud on_top, leaving funded": {
+  "switch_hours": [
+   [
+    31.9,
+    "login",
+    "fraud"
+   ]
+  ],
+  "lowest_saving_up_to_5_days": {
+   "login": 49,
+   "fraud": 38,
+   "ledger": -23970
+  }
+ }
+}

@@ -1,0 +1,57 @@
+# Own project name and own ports, bound to this computer only, so nothing else is touched.
+name: blackoutdrill-combined
+
+x-app: &app                                  # one image, built once by the gateway service
+  image: blackoutdrill-combined-app
+  pull_policy: never
+
+x-health: &health
+  interval: 5s
+  timeout: 2s
+  retries: 5
+
+services:
+  login:
+    <<: *app
+    command: uvicorn services.login_svc:app --host 0.0.0.0 --port 8001 --log-level warning
+    ports: ["127.0.0.1:18001:8001"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+
+  fraud:
+    <<: *app
+    command: uvicorn services.fraud_svc:app --host 0.0.0.0 --port 8002 --log-level warning
+    environment:
+      RECEIPT_SECRET: "${RECEIPT_SECRET:?Set RECEIPT_SECRET before starting compose}"
+    ports: ["127.0.0.1:18002:8002"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health')"]
+
+  ledger:
+    <<: *app
+    command: uvicorn services.ledger_svc:app --host 0.0.0.0 --port 8003 --log-level warning
+    environment:
+      LEDGER_DB: /tmp/ledger.sqlite          # kept across kill + start, gone after compose down
+    ports: ["127.0.0.1:18003:8003"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health')"]
+
+  gateway:
+    image: blackoutdrill-combined-app
+    build: .
+    command: uvicorn services.gateway_svc:app --host 0.0.0.0 --port 8000 --log-level warning
+    environment:
+      RECEIPT_SECRET: "${RECEIPT_SECRET:?Set RECEIPT_SECRET before starting compose}"
+      LOGIN_URL: http://login:8001
+      FRAUD_URL: http://fraud:8002
+      LEDGER_URL: http://ledger:8003
+      TIMEOUT_MS: "${TIMEOUT_MS:-250}"
+      CIRCUIT_OPEN_S: "${CIRCUIT_OPEN_S:-2.0}"
+      OPEN_AFTER_MS: "${OPEN_AFTER_MS:-300}"     # timeouts must last this long; 0 = old rule
+      FIRST_PAUSE_S: "${FIRST_PAUSE_S:-0.25}"
+      BANK_PROFILE: "${BANK_PROFILE:-large}"
+    ports: ["127.0.0.1:18000:8000"]
+    depends_on: [login, fraud, ledger]

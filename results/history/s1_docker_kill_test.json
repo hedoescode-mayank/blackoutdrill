@@ -1,0 +1,296 @@
+{
+ "runtime": "docker_compose_containers",
+ "timeout_ms": 250,
+ "scenarios": {
+  "baseline": {
+   "count": 100,
+   "errors": 0,
+   "p50_ms": 37.27,
+   "p99_ms": 59.37,
+   "approved": 99,
+   "down_mask_counts": {
+    "0": 100
+   },
+   "failure_reasons": {},
+   "gateway_health_after": {
+    "down": [],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_login": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 32.81,
+   "p99_ms": 271.61,
+   "approved": 53,
+   "down_mask_counts": {
+    "1": 60
+   },
+   "failure_reasons": {
+    "login:timeout": 8,
+    "login:circuit_open": 52
+   },
+   "gateway_health_after": {
+    "down": [
+     "login"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_fraud": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 32.47,
+   "p99_ms": 273.03,
+   "approved": 46,
+   "down_mask_counts": {
+    "2": 60
+   },
+   "failure_reasons": {
+    "fraud:timeout": 8,
+    "fraud:circuit_open": 52
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_ledger": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 34.58,
+   "p99_ms": 266.11,
+   "approved": 42,
+   "down_mask_counts": {
+    "4": 60
+   },
+   "failure_reasons": {
+    "ledger:timeout": 8,
+    "ledger:circuit_open": 52
+   },
+   "gateway_health_after": {
+    "down": [
+     "ledger"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_fraud_ledger": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 15.18,
+   "p99_ms": 263.92,
+   "approved": 40,
+   "down_mask_counts": {
+    "6": 60
+   },
+   "failure_reasons": {
+    "fraud:timeout": 8,
+    "ledger:timeout": 8,
+    "fraud:circuit_open": 52,
+    "ledger:circuit_open": 52
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud",
+     "ledger"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_all_three": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 5.7,
+   "p99_ms": 260.59,
+   "approved": 40,
+   "down_mask_counts": {
+    "7": 60
+   },
+   "failure_reasons": {
+    "login:timeout": 8,
+    "fraud:timeout": 8,
+    "ledger:timeout": 8,
+    "login:circuit_open": 52,
+    "fraud:circuit_open": 52,
+    "ledger:circuit_open": 52
+   },
+   "gateway_health_after": {
+    "down": [
+     "login",
+     "fraud",
+     "ledger"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "auto_recovery": {
+   "count": 40,
+   "errors": 0,
+   "p50_ms": 34.41,
+   "p99_ms": 52.59,
+   "approved": 40,
+   "down_mask_counts": {
+    "0": 38,
+    "7": 2
+   },
+   "failure_reasons": {
+    "login:circuit_open": 2,
+    "fraud:circuit_open": 2,
+    "ledger:circuit_open": 2
+   },
+   "gateway_health_after": {
+    "down": [],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "fraud_timeout_600ms": {
+   "count": 24,
+   "errors": 0,
+   "p50_ms": 14.26,
+   "p99_ms": 261.14,
+   "approved": 24,
+   "down_mask_counts": {
+    "2": 24
+   },
+   "failure_reasons": {
+    "fraud:timeout": 4,
+    "fraud:circuit_open": 20
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "fraud_bad_receipt": {
+   "count": 40,
+   "errors": 0,
+   "p50_ms": 41.14,
+   "p99_ms": 60.23,
+   "approved": 39,
+   "down_mask_counts": {
+    "2": 40
+   },
+   "failure_reasons": {
+    "fraud:bad_receipt": 40
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "fraud_stuck_low_cusum": {
+   "count": 40,
+   "errors": 0,
+   "p50_ms": 7.46,
+   "p99_ms": 11.96,
+   "approved": 38,
+   "down_mask_counts": {
+    "0": 5,
+    "2": 35
+   },
+   "failure_reasons": {
+    "fraud:cusum_alarm": 35
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": true,
+    "cusum_trip_at": 6
+   }
+  }
+ },
+ "startup_seconds": 31.44,
+ "containers_up": [
+  {
+   "service": "fraud",
+   "state": "running",
+   "ports": [
+    {
+     "URL": "0.0.0.0",
+     "TargetPort": 8002,
+     "PublishedPort": 8002,
+     "Protocol": "tcp"
+    },
+    {
+     "URL": "::",
+     "TargetPort": 8002,
+     "PublishedPort": 8002,
+     "Protocol": "tcp"
+    }
+   ]
+  },
+  {
+   "service": "gateway",
+   "state": "running",
+   "ports": [
+    {
+     "URL": "0.0.0.0",
+     "TargetPort": 8000,
+     "PublishedPort": 8000,
+     "Protocol": "tcp"
+    },
+    {
+     "URL": "::",
+     "TargetPort": 8000,
+     "PublishedPort": 8000,
+     "Protocol": "tcp"
+    }
+   ]
+  },
+  {
+   "service": "ledger",
+   "state": "running",
+   "ports": [
+    {
+     "URL": "0.0.0.0",
+     "TargetPort": 8003,
+     "PublishedPort": 8003,
+     "Protocol": "tcp"
+    },
+    {
+     "URL": "::",
+     "TargetPort": 8003,
+     "PublishedPort": 8003,
+     "Protocol": "tcp"
+    }
+   ]
+  },
+  {
+   "service": "login",
+   "state": "running",
+   "ports": [
+    {
+     "URL": "0.0.0.0",
+     "TargetPort": 8001,
+     "PublishedPort": 8001,
+     "Protocol": "tcp"
+    },
+    {
+     "URL": "::",
+     "TargetPort": 8001,
+     "PublishedPort": 8001,
+     "Protocol": "tcp"
+    }
+   ]
+  }
+ ],
+ "docker_server_version": "28.5.1",
+ "seconds": 51.95
+}

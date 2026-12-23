@@ -1,0 +1,360 @@
+{
+ "seeds": 3,
+ "steps": 900,
+ "dataset": {
+  "source": "dnoeth/1999_Czech_financial_dataset_Teradata (PKDD'99 Berka Czech Bank)",
+  "rows": 1056320,
+  "accounts_total": 4500,
+  "accounts_train": 3600,
+  "accounts_test": 900,
+  "date_range": [
+   "2013-01-01",
+   "2018-12-31"
+  ],
+  "cutoff_date": "2017-01-01",
+  "n_train_windows": 24000,
+  "n_test_windows": 20000,
+  "daily_balance_conservation_last_row_lt_005": 0.5813,
+  "daily_balance_conservation_any_intraday_row_lt_005": 0.7853,
+  "test_balance_quantiles": {
+   "0.05": 1334.42,
+   "0.25": 2116.95,
+   "0.5": 3248.64,
+   "0.75": 5047.31,
+   "0.95": 8126.65
+  },
+  "test_balance_negative_share": 0.0027,
+  "real_debit_amount_quantiles": {
+   "0.1": 1.46,
+   "0.25": 4.73,
+   "0.5": 208.3,
+   "0.75": 540.0,
+   "0.9": 1205.63
+  },
+  "test_history_zero_day_share": 0.8504,
+  "test_future_nonzero_5d_share": 0.5551
+ },
+ "by_age_days": {
+  "1": {
+   "trust_old_balance": {
+    "cost_per_payment": 0.1287,
+    "cost_min_max": [
+     0.1287,
+     0.1287
+    ],
+    "match_with_bank": 0.998,
+    "mae_spent": 97.25
+   },
+   "fixed_limit_50": {
+    "cost_per_payment": 7.7851,
+    "cost_min_max": [
+     7.7851,
+     7.7851
+    ],
+    "match_with_bank": 0.3415
+   },
+   "normal_drift_formula": {
+    "cost_per_payment": 0.2372,
+    "cost_min_max": [
+     0.2372,
+     0.2372
+    ],
+    "match_with_bank": 0.9914,
+    "mae_spent": 110.88
+   },
+   "same_days_last_month": {
+    "cost_per_payment": 0.304,
+    "cost_min_max": [
+     0.304,
+     0.304
+    ],
+    "match_with_bank": 0.9897,
+    "mae_spent": 132.26
+   },
+   "same_calendar_day_last_month": {
+    "cost_per_payment": 0.2336,
+    "cost_min_max": [
+     0.2336,
+     0.2336
+    ],
+    "match_with_bank": 0.99,
+    "mae_spent": 102.75
+   },
+   "transformer": {
+    "cost_per_payment": 0.218,
+    "cost_min_max": [
+     0.16,
+     0.2605
+    ],
+    "match_with_bank": 0.9909,
+    "mae_spent": 109.48
+   },
+   "transformer_plus_last_month": {
+    "cost_per_payment": 0.8664,
+    "cost_min_max": [
+     0.3492,
+     1.6195
+    ],
+    "match_with_bank": 0.9526,
+    "mae_spent": 166.55
+   }
+  },
+  "2": {
+   "trust_old_balance": {
+    "cost_per_payment": 0.2798,
+    "cost_min_max": [
+     0.2798,
+     0.2798
+    ],
+    "match_with_bank": 0.9959,
+    "mae_spent": 191.13
+   },
+   "fixed_limit_50": {
+    "cost_per_payment": 7.7939,
+    "cost_min_max": [
+     7.7939,
+     7.7939
+    ],
+    "match_with_bank": 0.3414
+   },
+   "normal_drift_formula": {
+    "cost_per_payment": 0.4911,
+    "cost_min_max": [
+     0.4911,
+     0.4911
+    ],
+    "match_with_bank": 0.9823,
+    "mae_spent": 215.51
+   },
+   "same_days_last_month": {
+    "cost_per_payment": 0.5057,
+    "cost_min_max": [
+     0.5057,
+     0.5057
+    ],
+    "match_with_bank": 0.9796,
+    "mae_spent": 210.52
+   },
+   "same_calendar_day_last_month": {
+    "cost_per_payment": 0.4549,
+    "cost_min_max": [
+     0.4549,
+     0.4549
+    ],
+    "match_with_bank": 0.9804,
+    "mae_spent": 176.69
+   },
+   "transformer": {
+    "cost_per_payment": 0.7372,
+    "cost_min_max": [
+     0.6916,
+     0.791
+    ],
+    "match_with_bank": 0.9619,
+    "mae_spent": 221.82
+   },
+   "transformer_plus_last_month": {
+    "cost_per_payment": 0.9846,
+    "cost_min_max": [
+     0.8033,
+     1.2776
+    ],
+    "match_with_bank": 0.9481,
+    "mae_spent": 236.9
+   }
+  },
+  "3": {
+   "trust_old_balance": {
+    "cost_per_payment": 0.4196,
+    "cost_min_max": [
+     0.4196,
+     0.4196
+    ],
+    "match_with_bank": 0.9946,
+    "mae_spent": 268.19
+   },
+   "fixed_limit_50": {
+    "cost_per_payment": 7.777,
+    "cost_min_max": [
+     7.777,
+     7.777
+    ],
+    "match_with_bank": 0.3421
+   },
+   "normal_drift_formula": {
+    "cost_per_payment": 0.7171,
+    "cost_min_max": [
+     0.7171,
+     0.7171
+    ],
+    "match_with_bank": 0.9724,
+    "mae_spent": 301.58
+   },
+   "same_days_last_month": {
+    "cost_per_payment": 0.7062,
+    "cost_min_max": [
+     0.7062,
+     0.7062
+    ],
+    "match_with_bank": 0.9689,
+    "mae_spent": 273.32
+   },
+   "same_calendar_day_last_month": {
+    "cost_per_payment": 0.674,
+    "cost_min_max": [
+     0.674,
+     0.674
+    ],
+    "match_with_bank": 0.9691,
+    "mae_spent": 235.38
+   },
+   "transformer": {
+    "cost_per_payment": 1.8709,
+    "cost_min_max": [
+     1.1706,
+     2.6306
+    ],
+    "match_with_bank": 0.8815,
+    "mae_spent": 292.36
+   },
+   "transformer_plus_last_month": {
+    "cost_per_payment": 2.3464,
+    "cost_min_max": [
+     2.201,
+     2.4577
+    ],
+    "match_with_bank": 0.8502,
+    "mae_spent": 342.47
+   }
+  },
+  "4": {
+   "trust_old_balance": {
+    "cost_per_payment": 0.488,
+    "cost_min_max": [
+     0.488,
+     0.488
+    ],
+    "match_with_bank": 0.9938,
+    "mae_spent": 342.1
+   },
+   "fixed_limit_50": {
+    "cost_per_payment": 7.783,
+    "cost_min_max": [
+     7.783,
+     7.783
+    ],
+    "match_with_bank": 0.3419
+   },
+   "normal_drift_formula": {
+    "cost_per_payment": 0.8802,
+    "cost_min_max": [
+     0.8802,
+     0.8802
+    ],
+    "match_with_bank": 0.9633,
+    "mae_spent": 383.01
+   },
+   "same_days_last_month": {
+    "cost_per_payment": 0.9074,
+    "cost_min_max": [
+     0.9074,
+     0.9074
+    ],
+    "match_with_bank": 0.9579,
+    "mae_spent": 334.07
+   },
+   "same_calendar_day_last_month": {
+    "cost_per_payment": 0.8823,
+    "cost_min_max": [
+     0.8823,
+     0.8823
+    ],
+    "match_with_bank": 0.9586,
+    "mae_spent": 300.46
+   },
+   "transformer": {
+    "cost_per_payment": 1.571,
+    "cost_min_max": [
+     1.368,
+     1.9372
+    ],
+    "match_with_bank": 0.9054,
+    "mae_spent": 353.36
+   },
+   "transformer_plus_last_month": {
+    "cost_per_payment": 1.9007,
+    "cost_min_max": [
+     0.9542,
+     2.5642
+    ],
+    "match_with_bank": 0.8838,
+    "mae_spent": 355.71
+   }
+  },
+  "5": {
+   "trust_old_balance": {
+    "cost_per_payment": 0.5425,
+    "cost_min_max": [
+     0.5425,
+     0.5425
+    ],
+    "match_with_bank": 0.9925,
+    "mae_spent": 410.53
+   },
+   "fixed_limit_50": {
+    "cost_per_payment": 7.7968,
+    "cost_min_max": [
+     7.7968,
+     7.7968
+    ],
+    "match_with_bank": 0.3414
+   },
+   "normal_drift_formula": {
+    "cost_per_payment": 0.993,
+    "cost_min_max": [
+     0.993,
+     0.993
+    ],
+    "match_with_bank": 0.9543,
+    "mae_spent": 457.53
+   },
+   "same_days_last_month": {
+    "cost_per_payment": 1.0849,
+    "cost_min_max": [
+     1.0849,
+     1.0849
+    ],
+    "match_with_bank": 0.9476,
+    "mae_spent": 389.63
+   },
+   "same_calendar_day_last_month": {
+    "cost_per_payment": 1.0171,
+    "cost_min_max": [
+     1.0171,
+     1.0171
+    ],
+    "match_with_bank": 0.9487,
+    "mae_spent": 361.7
+   },
+   "transformer": {
+    "cost_per_payment": 2.4587,
+    "cost_min_max": [
+     2.093,
+     2.9387
+    ],
+    "match_with_bank": 0.8415,
+    "mae_spent": 448.82
+   },
+   "transformer_plus_last_month": {
+    "cost_per_payment": 3.1839,
+    "cost_min_max": [
+     1.4369,
+     4.8424
+    ],
+    "match_with_bank": 0.776,
+    "mae_spent": 428.86
+   }
+  }
+ },
+ "seconds": 489.7
+}

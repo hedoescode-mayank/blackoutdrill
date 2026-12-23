@@ -1,0 +1,191 @@
+{
+ "runtime": "real_os_subprocesses_localhost_http",
+ "docker_note": "docker-compose.yml provided; Docker Desktop daemon was not running during execution",
+ "timeout_ms": 250,
+ "scenarios": {
+  "baseline": {
+   "count": 100,
+   "errors": 0,
+   "p50_ms": 28.41,
+   "p99_ms": 40.92,
+   "approved": 99,
+   "down_mask_counts": {
+    "0": 100
+   },
+   "failure_reasons": {},
+   "gateway_health_after": {
+    "down": [],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_login": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 270.92,
+   "p99_ms": 297.53,
+   "approved": 53,
+   "down_mask_counts": {
+    "1": 60
+   },
+   "failure_reasons": {
+    "login:timeout": 60
+   },
+   "gateway_health_after": {
+    "down": [
+     "login"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_fraud": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 278.68,
+   "p99_ms": 288.51,
+   "approved": 46,
+   "down_mask_counts": {
+    "2": 60
+   },
+   "failure_reasons": {
+    "fraud:timeout": 60
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_ledger": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 266.36,
+   "p99_ms": 281.59,
+   "approved": 42,
+   "down_mask_counts": {
+    "4": 60
+   },
+   "failure_reasons": {
+    "ledger:timeout": 60
+   },
+   "gateway_health_after": {
+    "down": [
+     "ledger"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_fraud_ledger": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 532.99,
+   "p99_ms": 538.64,
+   "approved": 40,
+   "down_mask_counts": {
+    "6": 60
+   },
+   "failure_reasons": {
+    "fraud:timeout": 60,
+    "ledger:timeout": 60
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud",
+     "ledger"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "kill_all_three": {
+   "count": 60,
+   "errors": 0,
+   "p50_ms": 796.55,
+   "p99_ms": 802.04,
+   "approved": 39,
+   "down_mask_counts": {
+    "7": 60
+   },
+   "failure_reasons": {
+    "login:timeout": 60,
+    "fraud:timeout": 60,
+    "ledger:timeout": 60
+   },
+   "gateway_health_after": {
+    "down": [
+     "login",
+     "fraud",
+     "ledger"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "fraud_timeout_600ms": {
+   "count": 24,
+   "errors": 0,
+   "p50_ms": 266.23,
+   "p99_ms": 293.25,
+   "approved": 24,
+   "down_mask_counts": {
+    "2": 24
+   },
+   "failure_reasons": {
+    "fraud:timeout": 24
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "fraud_bad_receipt": {
+   "count": 40,
+   "errors": 0,
+   "p50_ms": 22.97,
+   "p99_ms": 29.07,
+   "approved": 39,
+   "down_mask_counts": {
+    "2": 40
+   },
+   "failure_reasons": {
+    "fraud:bad_receipt": 40
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": false,
+    "cusum_trip_at": null
+   }
+  },
+  "fraud_stuck_low_cusum": {
+   "count": 40,
+   "errors": 0,
+   "p50_ms": 4.65,
+   "p99_ms": 6.04,
+   "approved": 39,
+   "down_mask_counts": {
+    "0": 4,
+    "2": 36
+   },
+   "failure_reasons": {
+    "fraud:cusum_alarm": 36
+   },
+   "gateway_health_after": {
+    "down": [
+     "fraud"
+    ],
+    "cusum_tripped": true,
+    "cusum_trip_at": 5
+   }
+  }
+ },
+ "seconds": 31.73
+}

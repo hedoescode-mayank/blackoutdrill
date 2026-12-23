@@ -1,0 +1,19 @@
+[project]
+name = "blackoutdrill"
+version = "0.1.0"
+description = "Which payment system must stay alive in an outage, for a large and a small bank?"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib"]
+services = ["fastapi", "httpx", "uvicorn"]
+standin = ["torch"]
+data = ["pandas", "lightgbm", "scikit-learn"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["blackoutdrill", "blackoutdrill.junior"]

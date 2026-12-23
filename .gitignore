@@ -1,0 +1,6 @@
+# Downloaded public datasets (re-fetch via scripts, do not commit)
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
